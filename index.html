@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCare Hospital - Your Health, Our Priority</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>MediCare Hospital</h2>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-item active" data-section="home">Home</button>
+                <button class="nav-item" data-section="consultation">Video Consult</button>
+                <button class="nav-item" data-section="doctors">Doctors</button>
+                <button class="nav-item" data-section="feedback">Feedback</button>
+                <button class="nav-item" data-section="staff-review">Staff Review</button>
+                <button class="nav-item" data-section="dashboard">My Dashboard</button>
+                <button class="nav-item" data-section="backup">Backup Doctors</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Welcome to MediCare Hospital</h1>
+                        <p>Your health and wellbeing are our top priority. Access world-class medical care with our comprehensive digital platform.</p>
+                        <div class="hero-stats">
+                            <div class="stat">
+                                <h3>500+</h3>
+                                <p>Expert Doctors</p>
+                            </div>
+                            <div class="stat">
+                                <h3>10K+</h3>
+                                <p>Happy Patients</p>
+                            </div>
+                            <div class="stat">
+                                <h3>24/7</h3>
+                                <p>Emergency Care</p>
+                            </div>
+                        </div>
+                        <button class="btn btn--primary btn--lg" data-section="consultation">Schedule Consultation</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Consultation Section -->
+        <section id="consultation" class="section">
+            <div class="container">
+                <h2>Schedule Video Consultation</h2>
+                <div class="consultation-grid">
+                    <div class="consultation-form">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Book Your Appointment</h3>
+                                <form id="consultationForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Patient Name</label>
+                                        <input type="text" class="form-control" id="patientName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Select Doctor</label>
+                                        <select class="form-control" id="consultationDoctor" required>
+                                            <option value="">Choose a doctor</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Select Date</label>
+                                        <input type="date" class="form-control" id="consultationDate" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Available Time Slots</label>
+                                        <div id="timeSlots" class="time-slots"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Reason for Visit</label>
+                                        <textarea class="form-control" id="visitReason" rows="3" placeholder="Brief description of your concern"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--full-width">Book Consultation</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-call-preview">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Video Call Preview</h3>
+                                <div class="video-interface">
+                                    <div class="video-screen">
+                                        <div class="video-placeholder">
+                                            <p>Video call interface will appear here</p>
+                                        </div>
+                                    </div>
+                                    <div class="video-controls">
+                                        <button class="video-btn" id="videoToggle">📹</button>
+                                        <button class="video-btn" id="audioToggle">🎤</button>
+                                        <button class="video-btn end-call" id="endCall">📞</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doctors Directory Section -->
+        <section id="doctors" class="section">
+            <div class="container">
+                <h2>Our Expert Doctors</h2>
+                <div class="doctors-filters">
+                    <div class="filter-group">
+                        <input type="text" class="form-control" id="doctorSearch" placeholder="Search doctors...">
+                        <select class="form-control" id="specialtyFilter">
+                            <option value="">All Specialties</option>
+                            <option value="Cardiology">Cardiology</option>
+                            <option value="Neurology">Neurology</option>
+                            <option value="Pediatrics">Pediatrics</option>
+                            <option value="Orthopedics">Orthopedics</option>
+                        </select>
+                        <select class="form-control" id="availabilityFilter">
+                            <option value="">All Doctors</option>
+                            <option value="available">Available Now</option>
+                            <option value="unavailable">Currently Unavailable</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="doctors-grid" id="doctorsGrid"></div>
+            </div>
+        </section>
+
+        <!-- Patient Feedback Section -->
+        <section id="feedback" class="section">
+            <div class="container">
+                <h2>Share Your Feedback</h2>
+                <div class="feedback-container">
+                    <div class="feedback-form">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Rate Your Experience</h3>
+                                <form id="feedbackForm">
+                                    <div class="form-group">
+                                        <label class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="feedbackName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Overall Rating</label>
+                                        <div class="star-rating" data-rating="overall">
+                                            <span class="star" data-value="1">⭐</span>
+                                            <span class="star" data-value="2">⭐</span>
+                                            <span class="star" data-value="3">⭐</span>
+                                            <span class="star" data-value="4">⭐</span>
+                                            <span class="star" data-value="5">⭐</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Service Quality</label>
+                                        <div class="star-rating" data-rating="service">
+                                            <span class="star" data-value="1">⭐</span>
+                                            <span class="star" data-value="2">⭐</span>
+                                            <span class="star" data-value="3">⭐</span>
+                                            <span class="star" data-value="4">⭐</span>
+                                            <span class="star" data-value="5">⭐</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Cleanliness</label>
+                                        <div class="star-rating" data-rating="cleanliness">
+                                            <span class="star" data-value="1">⭐</span>
+                                            <span class="star" data-value="2">⭐</span>
+                                            <span class="star" data-value="3">⭐</span>
+                                            <span class="star" data-value="4">⭐</span>
+                                            <span class="star" data-value="5">⭐</span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Your Feedback</label>
+                                        <textarea class="form-control" id="feedbackText" rows="4" placeholder="Share your experience with us"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn--primary btn--full-width">Submit Feedback</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feedback-display">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Recent Feedback</h3>
+                                <div id="feedbackList" class="feedback-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Staff Review Section -->
+        <section id="staff-review" class="section">
+            <div class="container">
+                <h2>Weekly Staff Review</h2>
+                <div class="card">
+                    <div class="card__body">
+                        <form id="staffReviewForm">
+                            <div class="form-group">
+                                <label class="form-label">Select Staff Member</label>
+                                <select class="form-control" id="staffMember" required>
+                                    <option value="">Choose a staff member</option>
+                                </select>
+                            </div>
+                            <div class="review-categories">
+                                <div class="category-review">
+                                    <label class="form-label">Punctuality</label>
+                                    <div class="rating-scale" data-category="punctuality">
+                                        <label><input type="radio" name="punctuality" value="1"> 1</label>
+                                        <label><input type="radio" name="punctuality" value="2"> 2</label>
+                                        <label><input type="radio" name="punctuality" value="3"> 3</label>
+                                        <label><input type="radio" name="punctuality" value="4"> 4</label>
+                                        <label><input type="radio" name="punctuality" value="5"> 5</label>
+                                    </div>
+                                </div>
+                                <div class="category-review">
+                                    <label class="form-label">Politeness</label>
+                                    <div class="rating-scale" data-category="politeness">
+                                        <label><input type="radio" name="politeness" value="1"> 1</label>
+                                        <label><input type="radio" name="politeness" value="2"> 2</label>
+                                        <label><input type="radio" name="politeness" value="3"> 3</label>
+                                        <label><input type="radio" name="politeness" value="4"> 4</label>
+                                        <label><input type="radio" name="politeness" value="5"> 5</label>
+                                    </div>
+                                </div>
+                                <div class="category-review">
+                                    <label class="form-label">Bedside Manner</label>
+                                    <div class="rating-scale" data-category="bedside">
+                                        <label><input type="radio" name="bedside" value="1"> 1</label>
+                                        <label><input type="radio" name="bedside" value="2"> 2</label>
+                                        <label><input type="radio" name="bedside" value="3"> 3</label>
+                                        <label><input type="radio" name="bedside" value="4"> 4</label>
+                                        <label><input type="radio" name="bedside" value="5"> 5</label>
+                                    </div>
+                                </div>
+                                <div class="category-review">
+                                    <label class="form-label">Communication</label>
+                                    <div class="rating-scale" data-category="communication">
+                                        <label><input type="radio" name="communication" value="1"> 1</label>
+                                        <label><input type="radio" name="communication" value="2"> 2</label>
+                                        <label><input type="radio" name="communication" value="3"> 3</label>
+                                        <label><input type="radio" name="communication" value="4"> 4</label>
+                                        <label><input type="radio" name="communication" value="5"> 5</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Additional Comments</label>
+                                <textarea class="form-control" id="staffComments" rows="3" placeholder="Any additional feedback"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="anonymous"> Submit anonymously
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full-width">Submit Review</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dashboard" class="section">
+            <div class="container">
+                <h2>Patient Dashboard</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Patient Information</h3>
+                                <div class="patient-info">
+                                    <p><strong>Name:</strong> <span id="patientInfoName">John Doe</span></p>
+                                    <p><strong>Patient ID:</strong> <span id="patientInfoId">P12345</span></p>
+                                    <p><strong>Age:</strong> <span id="patientInfoAge">45</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Vital Signs</h3>
+                                <div class="chart-container" style="position: relative; height: 300px;">
+                                    <canvas id="vitalsChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Current Medications</h3>
+                                <div id="medicationList" class="medication-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Treatment Progress</h3>
+                                <div id="treatmentProgress" class="treatment-progress"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Upcoming Appointments</h3>
+                                <div id="upcomingAppointments" class="appointments-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="backup" class="section">
+            <div class="container">
+                <h2>Backup Doctor System</h2>
+                <div class="backup-info">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Emergency & Backup Care</h3>
+                            <p>When your primary doctor is unavailable, our backup doctor system ensures you receive timely medical care.</p>
+                            <div class="backup-features">
+                                <div class="feature">
+                                    <h4>24/7 Availability</h4>
+                                    <p>Our backup doctors are available round the clock for emergency consultations.</p>
+                                </div>
+                                <div class="feature">
+                                    <h4>Quick Assignment</h4>
+                                    <p>Automatic assignment to the most suitable backup doctor based on your needs.</p>
+                                </div>
+                                <div class="feature">
+                                    <h4>Seamless Care</h4>
+                                    <p>Access to your medical records ensures continuity of care.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3>Available Backup Doctors</h3>
+                <div class="backup-doctors-grid" id="backupDoctorsGrid"></div>
+                <div class="emergency-booking">
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Emergency Consultation</h3>
+                            <p>Need immediate medical attention? Book an emergency consultation with our backup doctors.</p>
+                            <button class="btn btn--primary btn--lg" id="emergencyBooking">Book Emergency Consultation</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Success!</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage">Operation completed successfully!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn--primary" id="closeSuccessModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="emergencyModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Emergency Consultation Booking</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="emergencyForm">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" id="emergencyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Emergency Type</label>
+                        <select class="form-control" id="emergencyType" required>
+                            <option value="">Select emergency type</option>
+                            <option value="chest-pain">Chest Pain</option>
+                            <option value="breathing">Breathing Difficulty</option>
+                            <option value="trauma">Trauma/Injury</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Describe Your Emergency</label>
+                        <textarea class="form-control" id="emergencyDescription" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width">Connect with Emergency Doctor</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
